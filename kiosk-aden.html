@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>كشك عدن - نظام الحوالات والرسائل المتطور</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tahoma', 'Segoe UI', 'Cairo', sans-serif; }
+        body { background: linear-gradient(135deg, #d4d9bf 0%, #c2c9aa 100%); padding: 24px 20px 50px; min-height: 100vh; }
+        .app-container { max-width: 1280px; margin: 0 auto; }
+        .card, .kiosk-table, .btn, .header-kiosk, .summary-footer, .report-header-details { box-shadow: 0 8px 18px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.05); transition: transform 0.1s ease, box-shadow 0.2s ease; }
+        .btn:active { transform: translateY(2px); box-shadow: 0 3px 8px rgba(0,0,0,0.1); }
+        .btn { cursor: pointer; border: none; font-weight: bold; border-radius: 60px; transition: 0.2s; background: linear-gradient(145deg, #f0f0f0, #e0e0e0); box-shadow: 0 5px 10px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.6); color: #2c3e2b; }
+        .btn-primary { background: linear-gradient(145deg, #2c5a2e, #1f4221); box-shadow: 0 6px 0 #0e2a10; color: white; border: none; }
+        .btn-primary:active { transform: translateY(2px); box-shadow: 0 3px 0 #0e2a10; }
+        .btn-outline { background: white; border: 2px solid #2c5a2e; color: #2c5a2e; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .btn-warning { background: linear-gradient(145deg, #b8860b, #9b6e08); box-shadow: 0 5px 0 #684b06; color: white; }
+        .header-kiosk { background: white; border-radius: 28px 28px 18px 18px; padding: 22px 20px 14px; margin-bottom: 12px; border-bottom: 4px solid #cfb284; }
+        .kiosk-name { font-size: 2.2rem; font-weight: 900; color: #2c5a2e; text-align: center; text-shadow: 2px 2px 4px rgba(0,0,0,0.05); }
+        .kiosk-address { text-align: center; font-size: 0.9rem; color: #4a5b44; background: #fef7e0; display: inline-block; width: auto; padding: 6px 20px; border-radius: 40px; font-weight: bold; margin-top: 8px; }
+        .report-header-details { background: #f9f5e8; padding: 12px 16px; border-radius: 24px; margin: 15px 0 10px; display: flex; flex-wrap: wrap; justify-content: space-between; font-size: 0.85rem; font-weight: bold; border-right: 5px solid #cfb284; }
+        .kiosk-table { width: 100%; border-collapse: collapse; background: white; border-radius: 24px; overflow: hidden; margin-bottom: 20px; }
+        .kiosk-table th { background: #2c5a2e; color: white; padding: 12px 8px; font-size: 0.85rem; border: 1px solid #3f7842; }
+        .kiosk-table td { border: 1px solid #ddd2b6; padding: 10px 6px; font-size: 0.8rem; text-align: center; }
+        .summary-footer { background: #f1ebda; padding: 12px 20px; border-radius: 28px; display: flex; justify-content: space-between; flex-wrap: wrap; font-weight: bold; margin-top: 10px; border-right: 6px solid #cfb284; }
+        .action-bar { display: flex; gap: 18px; margin: 20px 0; flex-wrap: wrap; justify-content: center; }
+        .action-bar .btn { flex: 1; min-width: 160px; text-align: center; padding: 12px 14px; font-size: 0.95rem; }
+        .card { background: white; border-radius: 32px; padding: 24px; margin-bottom: 28px; box-shadow: 0 12px 24px rgba(0,0,0,0.1); }
+        .input-field, select.input-field { width: 100%; padding: 12px 18px; border-radius: 60px; border: 1px solid #ccc; background: #fefcf5; transition: 0.2s; font-size: 0.9rem; }
+        .input-field:focus { border-color: #2c5a2e; outline: none; box-shadow: 0 0 0 3px rgba(44,90,46,0.2); }
+        .row-2 { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
+        .preview-table { margin-top: 20px; background: #faf6ea; border-radius: 24px; overflow-x: auto; }
+        .preview-table table { width: 100%; border-collapse: collapse; }
+        .preview-table th, .preview-table td { padding: 10px 8px; border-bottom: 1px solid #e2d5b6; text-align: center; font-size: 0.8rem; }
+        .nav-buttons { display: flex; justify-content: center; gap: 20px; margin: 20px 0 10px; }
+        @media (max-width: 760px) { .kiosk-table th, .kiosk-table td { font-size: 0.7rem; padding: 6px 3px; } .kiosk-name { font-size: 1.6rem; } .action-bar .btn { min-width: 120px; font-size: 0.8rem; } }
+        .login-3d { background: white; border-radius: 48px; padding: 30px 28px; box-shadow: 0 25px 40px rgba(0,0,0,0.25); text-align: center; border-top: 6px solid #cfb284; }
+        .btn-3d-login { background: linear-gradient(145deg, #2c5a2e, #1f4221); box-shadow: 0 8px 0 #0e2a10; border-radius: 60px; padding: 14px; font-size: 1.2rem; width: 100%; color: white; font-weight: bold; margin-top: 15px; }
+        .contact-wa { margin-top: 20px; font-size: 0.85rem; background: #e8f0e2; display: inline-block; padding: 8px 18px; border-radius: 50px; }
+        .report-card { margin-bottom: 40px; border-radius: 32px; background: white; overflow: hidden; box-shadow: 0 12px 20px rgba(0,0,0,0.12); }
+        .report-header-title { background: #2c5a2e; padding: 16px 20px; color: white; display: flex; justify-content: space-between; flex-wrap: wrap; align-items: baseline; }
+        .btn-icon-group { display: flex; gap: 12px; margin-top: 12px; justify-content: flex-end; }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div id="loginSection" class="login-3d" style="max-width: 480px; margin: 40px auto;">
+        <div class="kiosk-name" style="font-size: 2rem; margin-bottom: 12px;">📮 كشك عدن</div>
+        <h3 style="margin-bottom: 20px; color:#2c5a2e;">🔐 تسجيل الدخول</h3>
+        <input type="text" id="loginUsername" class="input-field" placeholder="اسم المستخدم">
+        <input type="password" id="loginPassword" class="input-field" placeholder="كلمة المرور">
+        <button id="btnLogin" class="btn-3d-login"><i class="fas fa-sign-in-alt"></i> دخول</button>
+        <div id="loginError" style="color:#b33; margin-top:12px;"></div>
+        <div class="contact-wa"><i class="fab fa-whatsapp"></i> للتواصل واتساب: 770909668</div>
+    </div>
+
+    <div id="dashboard" style="display:none;">
+        <div class="header-kiosk">
+            <div class="kiosk-name">📮 كشك عدن</div>
+            <div class="kiosk-address"><i class="fas fa-location-dot"></i> عدن - جولة القاهرة - جوار مسجد السلام</div>
+        </div>
+        <div class="action-bar">
+            <button id="btnNewShipment" class="btn btn-primary"><i class="fas fa-plus-circle"></i> إضافة إرسال جديد</button>
+            <button id="btnSearch" class="btn btn-outline"><i class="fas fa-search"></i> البحث والمتابعة</button>
+            <button id="btnShowReports" class="btn btn-outline"><i class="fas fa-file-alt"></i> عرض الكشوفات</button>
+            <button id="btnOfficeAccount" class="btn btn-outline"><i class="fas fa-building"></i> كشف حساب المكاتب</button>
+        </div>
+
+        <div id="sectionAdd" class="card">
+            <h3><i class="fas fa-truck"></i> بيانات الرحلة والسائق</h3>
+            <div class="row-2">
+                <input type="text" id="driverName" class="input-field" placeholder="اسم السائق *">
+                <input type="number" id="driverFee" class="input-field" placeholder="أجرة النقل *" step="any">
+            </div>
+            <select id="pickupLocation" class="input-field">
+                <option value="">-- اختر مكان الاستلام --</option>
+                <option value="مكتب صنعاء">مكتب صنعاء</option>
+                <option value="مكتب المكلا">مكتب المكلا</option>
+                <option value="مكتب الحديدة">مكتب الحديدة</option>
+                <option value="مكتب تعز">مكتب تعز</option>
+            </select>
+
+            <h3 style="margin-top: 20px;"><i class="fas fa-envelope"></i> إدارة الرسائل</h3>
+            <div class="preview-table" id="tempTableContainer">
+                <table id="tempMessagesTable" class="kiosk-table" style="margin-bottom:0;">
+                    <thead><tr><th>#</th><th>المرسل</th><th>رقم المرسل</th><th>المستلم</th><th>رقم المستلم</th><th>نوع الرسالة</th><th>المبلغ</th><th>الحالة</th><th></th></tr></thead>
+                    <tbody id="tempTableBody"></tbody>
+                </table>
+            </div>
+            <div class="nav-buttons">
+                <button id="prevMsgBtn" class="btn btn-outline"><i class="fas fa-arrow-right"></i> السابق</button>
+                <button id="nextMsgBtn" class="btn btn-outline"><i class="fas fa-arrow-left"></i> التالي</button>
+            </div>
+            <div class="card" style="margin-top: 12px; background:#faf3e0;">
+                <h4><i class="fas fa-edit"></i> بيانات الرسالة الحالية</h4>
+                <div class="row-2">
+                    <input type="text" id="editSender" class="input-field" placeholder="اسم المرسل">
+                    <input type="tel" id="editSenderPhone" class="input-field" placeholder="رقم المرسل" pattern="[0-9]*" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+                </div>
+                <div class="row-2">
+                    <input type="text" id="editReceiver" class="input-field" placeholder="اسم المستلم">
+                    <input type="tel" id="editReceiverPhone" class="input-field" placeholder="رقم المستلم" pattern="[0-9]*" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+                </div>
+                <div class="row-2">
+                    <input type="text" id="editMessageType" class="input-field" placeholder="نوع الرسالة (مثال: حوالة، توصيل)">
+                    <input type="number" id="editPrice" class="input-field" placeholder="المبلغ" step="any">
+                    <select id="editPaymentStatus" class="input-field">
+                        <option value="paid">✅ مسلَّم</option>
+                        <option value="unpaid">⏳ غير مسلَّم</option>
+                    </select>
+                </div>
+                <div class="row-2">
+                    <button id="addOrUpdateMsgBtn" class="btn-primary" style="flex:1;"><i class="fas fa-save"></i> حفظ / إضافة رسالة</button>
+                    <button id="clearFormBtn" class="btn-warning" style="flex:1;"><i class="fas fa-trash-alt"></i> تفريغ الحقول</button>
+                </div>
+            </div>
+            <div id="preSaveSummary" style="background:#f3efdf; border-radius: 24px; padding: 12px; margin: 12px 0;"></div>
+            <button id="saveShipmentBtn" class="btn-primary" style="width:100%; padding:14px;"><i class="fas fa-save"></i> حفظ الكشف وإنشاء تقرير</button>
+        </div>
+
+        <div id="sectionSearch" class="card" style="display:none;">
+            <h3>🔍 فلترة الكشوفات</h3>
+            <div class="row-2">
+                <input type="text" id="searchSender" class="input-field" placeholder="اسم المرسل">
+                <input type="text" id="searchReceiver" class="input-field" placeholder="اسم المستلم">
+                <input type="text" id="searchDriver" class="input-field" placeholder="اسم السائق">
+                <input type="text" id="searchPhone" class="input-field" placeholder="رقم الهاتف">
+                <input type="text" id="searchMsgType" class="input-field" placeholder="نوع الرسالة">
+            </div>
+            <div style="display:flex; gap:12px; margin-bottom: 20px;">
+                <button id="performSearchBtn" class="btn-primary">بحث</button>
+                <button id="clearSearchBtn" class="btn-warning">مسح البحث</button>
+            </div>
+            <div id="resultsList"></div>
+        </div>
+
+        <div id="sectionReportsList" class="card" style="display:none;">
+            <h3><i class="fas fa-archive"></i> كشوفات محفوظة</h3>
+            <div id="savedReportsContainer"></div>
+        </div>
+
+        <div id="sectionOfficeAccount" class="card" style="display:none;">
+            <h3><i class="fas fa-chart-line"></i> كشف حساب بين المكاتب</h3>
+            <div class="row-2">
+                <select id="officeSelect" class="input-field">
+                    <option value="">-- اختر المكتب --</option>
+                    <option value="مكتب صنعاء">مكتب صنعاء</option>
+                    <option value="مكتب المكلا">مكتب المكلا</option>
+                    <option value="مكتب الحديدة">مكتب الحديدة</option>
+                    <option value="مكتب تعز">مكتب تعز</option>
+                </select>
+                <button id="calculateOfficeBtn" class="btn-primary"><i class="fas fa-calculator"></i> احسب</button>
+            </div>
+            <div id="officeResultArea" style="margin-top:20px;"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let users = [{username:'admin', password:'1234'}];
+    let shipments = [];
+    let messages = [];
+    let tempMessagesArray = [];
+    let currentEditIndex = -1;
+
+    function loadData() { shipments = JSON.parse(localStorage.getItem('kiosk_aden_shipments') || '[]'); messages = JSON.parse(localStorage.getItem('kiosk_aden_messages') || '[]'); }
+    function persistData() { localStorage.setItem('kiosk_aden_shipments', JSON.stringify(shipments)); localStorage.setItem('kiosk_aden_messages', JSON.stringify(messages)); }
+
+    document.getElementById('btnLogin').addEventListener('click', () => {
+        const user = document.getElementById('loginUsername').value.trim();
+        const pass = document.getElementById('loginPassword').value.trim();
+        if(users.find(u => u.username === user && u.password === pass)) {
+            document.getElementById('loginSection').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            loadData();
+            resetAddForm();
+            showAddSection();
+        } else document.getElementById('loginError').innerText = '❌ اسم المستخدم أو كلمة المرور غير صحيحة';
+    });
+
+    function showAddSection() { showSection('sectionAdd'); }
+    function showSearchSection() { showSection('sectionSearch'); performSearch(); }
+    function showReportsList() { showSection('sectionReportsList'); renderAllReportsAsKioskStyle(); }
+    function showOfficeAccount() { showSection('sectionOfficeAccount'); }
+    function showSection(sectionId) { ['sectionAdd','sectionSearch','sectionReportsList','sectionOfficeAccount'].forEach(id => document.getElementById(id).style.display = 'none'); document.getElementById(sectionId).style.display = 'block'; }
+
+    document.getElementById('btnNewShipment').addEventListener('click', showAddSection);
+    document.getElementById('btnSearch').addEventListener('click', showSearchSection);
+    document.getElementById('btnShowReports').addEventListener('click', showReportsList);
+    document.getElementById('btnOfficeAccount').addEventListener('click', showOfficeAccount);
+
+    function renderTempTable() {
+        const tbody = document.getElementById('tempTableBody');
+        if(!tempMessagesArray.length) { tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;">لا توجد رسائل، أضف رسالة جديدة</td></tr>'; refreshPreSaveSummary(); return; }
+        tbody.innerHTML = '';
+        tempMessagesArray.forEach((msg, idx) => {
+            const row = tbody.insertRow();
+            row.insertCell(0).innerText = idx+1;
+            row.insertCell(1).innerText = msg.senderName || '';
+            row.insertCell(2).innerText = msg.senderPhone || '';
+            row.insertCell(3).innerText = msg.receiverName || '';
+            row.insertCell(4).innerText = msg.receiverPhone || '';
+            row.insertCell(5).innerText = msg.messageType || 'رسالة';
+            row.insertCell(6).innerText = msg.price?.toFixed(2) || '0';
+            row.insertCell(7).innerText = msg.paymentStatus === 'paid' ? 'مسلَّم ✅' : 'غير مسلَّم ⏳';
+            const actionCell = row.insertCell(8);
+            const editBtn = document.createElement('button'); editBtn.innerHTML = '<i class="fas fa-pen"></i>'; editBtn.className = 'btn-outline'; editBtn.style.padding = '5px 12px';
+            editBtn.addEventListener('click', (e) => { e.stopPropagation(); editMessageByIndex(idx); });
+            actionCell.appendChild(editBtn);
+        });
+        refreshPreSaveSummary();
+    }
+
+    function editMessageByIndex(idx) {
+        currentEditIndex = idx;
+        const msg = tempMessagesArray[idx];
+        document.getElementById('editSender').value = msg.senderName || '';
+        document.getElementById('editSenderPhone').value = msg.senderPhone || '';
+        document.getElementById('editReceiver').value = msg.receiverName || '';
+        document.getElementById('editReceiverPhone').value = msg.receiverPhone || '';
+        document.getElementById('editMessageType').value = msg.messageType || '';
+        document.getElementById('editPrice').value = msg.price || 0;
+        document.getElementById('editPaymentStatus').value = msg.paymentStatus || 'paid';
+    }
+
+    function clearFormFields() {
+        document.getElementById('editSender').value = ''; document.getElementById('editSenderPhone').value = '';
+        document.getElementById('editReceiver').value = ''; document.getElementById('editReceiverPhone').value = '';
+        document.getElementById('editMessageType').value = ''; document.getElementById('editPrice').value = '';
+        document.getElementById('editPaymentStatus').value = 'paid'; currentEditIndex = -1;
+    }
+
+    function addOrUpdateMessage() {
+        const sender = document.getElementById('editSender').value.trim();
+        const receiver = document.getElementById('editReceiver').value.trim();
+        if(!sender || !receiver) { alert('المرسل والمستلم مطلوبان'); return; }
+        const price = parseFloat(document.getElementById('editPrice').value) || 0;
+        const newMsg = {
+            senderName: sender,
+            senderPhone: document.getElementById('editSenderPhone').value.trim(),
+            receiverName: receiver,
+            receiverPhone: document.getElementById('editReceiverPhone').value.trim(),
+            messageType: document.getElementById('editMessageType').value.trim() || 'رسالة',
+            price: price,
+            paymentStatus: document.getElementById('editPaymentStatus').value
+        };
+        if(currentEditIndex >= 0 && currentEditIndex < tempMessagesArray.length) tempMessagesArray[currentEditIndex] = newMsg;
+        else tempMessagesArray.push(newMsg);
+        renderTempTable();
+        clearFormFields();
+    }
+
+    function nextMessage() { if(tempMessagesArray.length) editMessageByIndex((currentEditIndex + 1) % tempMessagesArray.length); }
+    function prevMessage() { if(tempMessagesArray.length) editMessageByIndex((currentEditIndex - 1 + tempMessagesArray.length) % tempMessagesArray.length); }
+
+    document.getElementById('addOrUpdateMsgBtn').addEventListener('click', addOrUpdateMessage);
+    document.getElementById('clearFormBtn').addEventListener('click', clearFormFields);
+    document.getElementById('nextMsgBtn').addEventListener('click', nextMessage);
+    document.getElementById('prevMsgBtn').addEventListener('click', prevMessage);
+
+    function refreshPreSaveSummary() {
+        const driverFee = parseFloat(document.getElementById('driverFee').value) || 0;
+        let totalPaid = 0, totalUnpaid = 0;
+        tempMessagesArray.forEach(m => { if(m.paymentStatus === 'paid') totalPaid += m.price; else totalUnpaid += m.price; });
+        document.getElementById('preSaveSummary').innerHTML = `<i class="fas fa-chart-line"></i> المسلَّم: ${totalPaid.toFixed(2)} | غير المسلَّم: ${totalUnpaid.toFixed(2)} | أجرة السائق: ${driverFee.toFixed(2)}`;
+    }
+
+    document.getElementById('saveShipmentBtn').addEventListener('click', () => {
+        const driverName = document.getElementById('driverName').value.trim();
+        const driverFee = parseFloat(document.getElementById('driverFee').value);
+        const pickupLocation = document.getElementById('pickupLocation').value;
+        if(!driverName || isNaN(driverFee)) { alert('يرجى إدخال اسم السائق وأجرة النقل'); return; }
+        if(!pickupLocation) { alert('اختر مكان الاستلام'); return; }
+        if(tempMessagesArray.length === 0) { alert('يجب إضافة رسالة واحدة على الأقل'); return; }
+        const now = new Date();
+        const dateStr = now.toLocaleDateString('ar-EG');
+        const timeStr = now.toLocaleTimeString('ar-EG');
+        const newId = shipments.length ? shipments[shipments.length-1].id+1 : 1;
+        const shipment = { id: newId, driverName, driverFee, pickupLocation, date: dateStr, time: timeStr, timestamp: now.getTime() };
+        shipments.push(shipment);
+        const newMessages = tempMessagesArray.map((m,idx) => ({ ...m, id: Date.now()+idx, shipment_id: newId, date: dateStr }));
+        messages.push(...newMessages);
+        persistData();
+        generateKioskReport(shipment, newMessages);
+        alert(`✅ تم حفظ الكشف رقم ${newId} وتم تحميل ملف التقرير`);
+        resetAddForm();
+    });
+
+    function resetAddForm() {
+        document.getElementById('driverName').value = ''; document.getElementById('driverFee').value = ''; document.getElementById('pickupLocation').value = '';
+        tempMessagesArray = []; currentEditIndex = -1; clearFormFields(); renderTempTable();
+    }
+
+    function generateKioskReport(shipment, msgs) {
+        let totalUnpaidOnly = 0;
+        let rows = '';
+        msgs.forEach((msg, idx) => {
+            const isPaid = msg.paymentStatus === 'paid';
+            const displayPrice = isPaid ? '---' : msg.price.toFixed(2);
+            if (!isPaid) totalUnpaidOnly += msg.price;
+            const statusText = isPaid ? 'مسلَّم' : 'غير مسلَّم';
+            rows += `<tr><td>${idx+1}</td><td>${escapeHtml(msg.receiverName)}</td><td>${escapeHtml(msg.receiverPhone)}</td><td>${escapeHtml(msg.senderName)}</td><td>${escapeHtml(msg.senderPhone)}</td><td>${escapeHtml(msg.messageType)}</td><td>${displayPrice}</td><td>${statusText}</td></tr>`;
+        });
+        const diff = totalUnpaidOnly - shipment.driverFee;
+        let balanceText = diff >= 0 ? `الباقي لنا: ${diff.toFixed(2)}` : `الباقي علينا: ${Math.abs(diff).toFixed(2)}`;
+        const htmlContent = `<!DOCTYPE html>
+        <html dir="rtl"><head><meta charset="UTF-8"><title>كشف كشك عدن - ${shipment.id}</title>
+        <style>body{font-family:Tahoma;padding:30px;} .kiosk-header{text-align:center;border-bottom:2px solid #cfb284;} .kiosk-name{font-size:28px;color:#2c5a2e;} .report-meta{background:#fcf7e8;padding:10px;margin:15px 0;display:flex;justify-content:space-between;flex-wrap:wrap;} table{width:100%;border-collapse:collapse;} th,td{border:1px solid #c0b280;padding:8px;text-align:center;} th{background:#2c5a2e;color:white;} .summary-box{background:#f1ebda;padding:12px;border-radius:20px;display:flex;justify-content:space-between;margin-top:20px;}</style></head>
+        <body><div class="kiosk-header"><div class="kiosk-name">📮 كشك عدن</div><div>عدن - جولة القاهرة - جوار مسجد السلام</div></div>
+        <div class="report-meta"><span>📅 ${shipment.date} 🕒 ${shipment.time}</span><span>🚛 السائق: ${escapeHtml(shipment.driverName)} | أجرة: ${shipment.driverFee.toFixed(2)}</span><span>🏢 ${escapeHtml(shipment.pickupLocation)}</span><span>📊 عدد الرسائل: ${msgs.length}</span></div>
+        <table><thead><tr><th>#</th><th>المستلم</th><th>رقم المستلم</th><th>المرسل</th><th>رقم المرسل</th><th>نوع الرسالة</th><th>المبلغ</th><th>الحالة</th></tr></thead><tbody>${rows}</tbody></table>
+        <div class="summary-box"><div>💰 إجمالي غير المسلَّم: ${totalUnpaidOnly.toFixed(2)}</div><div>🚛 أجرة السائق: ${shipment.driverFee.toFixed(2)}</div><div>🧾 ${balanceText}</div></div></body></html>`;
+        const blob = new Blob([htmlContent], { type: 'application/msword' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `كشف_كشك_عدن_${shipment.id}_${shipment.date}.doc`;
+        document.body.appendChild(link); link.click(); document.body.removeChild(link); URL.revokeObjectURL(blob);
+    }
+
+    function renderAllReportsAsKioskStyle() {
+        const container = document.getElementById('savedReportsContainer');
+        if(shipments.length === 0) { container.innerHTML = '<div class="card">⚠️ لا توجد كشوفات محفوظة</div>'; return; }
+        let allHtml = '';
+        shipments.forEach(ship => {
+            const shipMsgs = messages.filter(m => m.shipment_id === ship.id);
+            let totalUnpaidOnly = 0;
+            let rows = '';
+            shipMsgs.forEach((msg, idx) => {
+                const isPaid = msg.paymentStatus === 'paid';
+                const displayPrice = isPaid ? '---' : msg.price.toFixed(2);
+                if (!isPaid) totalUnpaidOnly += msg.price;
+                rows += `<tr><td>${idx+1}</td><td>${escapeHtml(msg.receiverName)}</td><td>${escapeHtml(msg.receiverPhone)}</td><td>${escapeHtml(msg.senderName)}</td><td>${escapeHtml(msg.senderPhone)}</td><td>${escapeHtml(msg.messageType)}</td><td>${displayPrice}</td><td>${isPaid ? 'مسلَّم' : 'غير مسلَّم'}</td></tr>`;
+            });
+            const diff = totalUnpaidOnly - ship.driverFee;
+            const balanceDisplay = diff >= 0 ? `الباقي لنا: ${diff.toFixed(2)}` : `الباقي علينا: ${Math.abs(diff).toFixed(2)}`;
+            allHtml += `<div class="report-card"><div class="report-header-title"><span><i class="fas fa-user"></i> السائق: ${escapeHtml(ship.driverName)}</span><span><i class="fas fa-hashtag"></i> رقم العملية: ${ship.id}</span><span><i class="fas fa-calendar"></i> ${ship.date}</span></div>
+            <div style="padding:16px;"><div class="report-header-details"><span>مكان الاستلام: ${ship.pickupLocation}</span><span>أجرة النقل: ${ship.driverFee.toFixed(2)}</span></div>
+            <table class="kiosk-table"><thead><tr><th>#</th><th>المستلم</th><th>رقم المستلم</th><th>المرسل</th><th>رقم المرسل</th><th>نوع الرسالة</th><th>المبلغ</th><th>الحالة</th></tr></thead><tbody>${rows}</tbody></table>
+            <div class="summary-footer"><span>💰 غير المسلَّم: ${totalUnpaidOnly.toFixed(2)}</span><span>🚛 أجرة السائق: ${ship.driverFee.toFixed(2)}</span><span>🧾 ${balanceDisplay}</span></div>
+            <div class="btn-icon-group"><button class="btn-primary edit-shipment-btn" data-id="${ship.id}"><i class="fas fa-edit"></i> تعديل رسالة</button><button class="btn-outline export-single" data-id="${ship.id}"><i class="fas fa-download"></i> تصدير Word</button></div></div></div>`;
+        });
+        container.innerHTML = allHtml;
+        document.querySelectorAll('.export-single').forEach(btn => btn.addEventListener('click', (e) => { const id = parseInt(btn.getAttribute('data-id')); const ship = shipments.find(s => s.id === id); const msgs = messages.filter(m => m.shipment_id === id); if(ship) generateKioskReport(ship, msgs); }));
+        document.querySelectorAll('.edit-shipment-btn').forEach(btn => btn.addEventListener('click', (e) => { const id = parseInt(btn.getAttribute('data-id')); const shipMsgs = messages.filter(m => m.shipment_id === id); if(shipMsgs.length) { tempMessagesArray = shipMsgs.map(m => ({ ...m })); renderTempTable(); showAddSection(); alert(`تم تحميل الكشف رقم ${id} للتحرير`); } }));
+    }
+
+    function performSearch() {
+        const sSender = document.getElementById('searchSender').value.toLowerCase();
+        const sReceiver = document.getElementById('searchReceiver').value.toLowerCase();
+        const sDriver = document.getElementById('searchDriver').value.toLowerCase();
+        const sPhone = document.getElementById('searchPhone').value.toLowerCase();
+        const sMsgType = document.getElementById('searchMsgType').value.toLowerCase();
+        let resultHtml = '';
+        shipments.forEach(ship => {
+            if(sDriver && !ship.driverName.toLowerCase().includes(sDriver)) return;
+            const shipMsgs = messages.filter(m => m.shipment_id === ship.id);
+            const matched = shipMsgs.filter(m => (!sSender || m.senderName.toLowerCase().includes(sSender)) && (!sReceiver || m.receiverName.toLowerCase().includes(sReceiver)) && (!sPhone || (m.senderPhone.includes(sPhone) || m.receiverPhone.includes(sPhone))) && (!sMsgType || (m.messageType && m.messageType.toLowerCase().includes(sMsgType))));
+            if(matched.length) {
+                resultHtml += `<div class="card"><strong>🚛 السائق: ${ship.driverName} | أجرة: ${ship.driverFee} | مكان الاستلام: ${ship.pickupLocation}</strong> - تاريخ ${ship.date}<br>`;
+                matched.forEach(m => { resultHtml += `📬 ${m.senderName} → ${m.receiverName} | ${m.messageType} | ${m.price} | ${m.paymentStatus === 'paid' ? 'مسلَّم' : 'غير مسلَّم'}<br>`; });
+                resultHtml += `</div>`;
+            }
+        });
+        document.getElementById('resultsList').innerHTML = resultHtml || '<div class="card">❌ لا توجد نتائج</div>';
+    }
+
+    document.getElementById('performSearchBtn').addEventListener('click', performSearch);
+    document.getElementById('clearSearchBtn').addEventListener('click', () => { ['searchSender','searchReceiver','searchDriver','searchPhone','searchMsgType'].forEach(id => document.getElementById(id).value = ''); performSearch(); });
+
+    function calculateOfficeAccount() {
+        const office = document.getElementById('officeSelect').value;
+        if(!office) { alert('يرجى اختيار المكتب'); return; }
+        const filteredShipments = shipments.filter(s => s.pickupLocation === office);
+        if(filteredShipments.length === 0) { document.getElementById('officeResultArea').innerHTML = '<div class="card">⚠️ لا توجد أي رحلات مرتبطة بهذا المكتب</div>'; return; }
+        let totalForUs = 0, totalAgainstUs = 0;
+        let rowsDetails = '';
+        filteredShipments.forEach(ship => {
+            const shipMsgs = messages.filter(m => m.shipment_id === ship.id);
+            let totalUnpaid = 0;
+            shipMsgs.forEach(m => { if(m.paymentStatus !== 'paid') totalUnpaid += m.price; });
+            const diff = totalUnpaid - ship.driverFee;
+            let statusText = '', amountValue = 0;
+            if(diff >= 0) { statusText = 'لنا عليه'; amountValue = diff; totalForUs += diff; }
+            else { statusText = 'علينا له'; amountValue = Math.abs(diff); totalAgainstUs += Math.abs(diff); }
+            rowsDetails += `<tr><td>${ship.id}</td><td>${ship.date}</td><td>${escapeHtml(ship.driverName)}</td><td>${totalUnpaid.toFixed(2)}</td><td>${ship.driverFee.toFixed(2)}</td><td>${statusText}</td><td>${amountValue.toFixed(2)}</td></tr>`;
+        });
+        const html = `<div class="card"><h4>📊 تقرير حساب مكتب ${office}</h4><table class="kiosk-table"><thead><tr><th>رقم الكشف</th><th>التاريخ</th><th>السائق</th><th>إجمالي غير مسلّم</th><th>أجرة السائق</th><th>الحالة</th><th>المبلغ</th></tr></thead><tbody>${rowsDetails}</tbody></table><div class="summary-footer"><span>📦 عدد الرحلات: ${filteredShipments.length}</span><span>💰 إجمالي (لنا عليه): ${totalForUs.toFixed(2)}</span><span>📉 إجمالي (علينا له): ${totalAgainstUs.toFixed(2)}</span></div></div>`;
+        document.getElementById('officeResultArea').innerHTML = html;
+    }
+    document.getElementById('calculateOfficeBtn').addEventListener('click', calculateOfficeAccount);
+    function escapeHtml(str) { if(!str) return ''; return String(str).replace(/[&<>]/g, function(m){ if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+    document.getElementById('driverFee').addEventListener('input', refreshPreSaveSummary);
+    function init(){ resetAddForm(); }
+    init();
+</script>
+</body>
+</html>
